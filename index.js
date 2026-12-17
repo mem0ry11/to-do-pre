@@ -34,10 +34,7 @@ function createItem(item) {
   });
 
   duplicateButton.addEventListener("click", () => {
-    const itemName = textElement.textContent;
-    const newItem = createItem(itemName);
-    listElement.prepend(newItem);
-    updateTasks();
+    addTask(textElement.textContent);
   });
 
   editButton.addEventListener("click", () => {
@@ -54,10 +51,10 @@ function createItem(item) {
 }
 
 function getTasksFromDOM() {
-  const itemsNamesElements = listElement.querySelectorAll(".to-do__item-text");
+  const taskTexts = listElement.querySelectorAll(".to-do__item-text");
   const tasks = [];
 
-  itemsNamesElements.forEach((element) => {
+  taskTexts.forEach((element) => {
     tasks.push(element.textContent);
   });
 
@@ -73,6 +70,11 @@ function updateTasks() {
   saveTasks(items);
 }
 
+function addTask(text) {
+  listElement.prepend(createItem(text));
+  updateTasks();
+}
+
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
   const task = inputElement.value.trim();
@@ -80,8 +82,7 @@ formElement.addEventListener("submit", (event) => {
     return;
   }
 
-  listElement.prepend(createItem(task));
-  updateTasks();
+  addTask(task);
   inputElement.value = "";
 });
 
